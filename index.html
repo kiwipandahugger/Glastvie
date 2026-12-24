@@ -114,6 +114,7 @@ dialog.full{padding:0;background:#110e27}
 #like[aria-pressed=true]{color:#ca205f}
 .profile:not(.full) #picture img{width:auto;max-width:min(83vw,474px);max-height:max(240px,calc(100dvh - 342px));box-shadow:none;object-fit:contain}
 #save .frost{font-size:0}
+.full #picture{transform:none;touch-action:auto}.full #picture:after{display:none}.full #picture img{max-width:100vw;max-height:100dvh}
 </style></head>
 <body><div id="snow" aria-hidden="true"></div>
 <main>
@@ -160,7 +161,7 @@ const art='<img src="box'+n+'.webp" alt="" class="';
 btn.innerHTML='<div class="wrap" aria-hidden="true"><div class="inside"></div>'+art+'base"><div class="halo"></div>'+art+'lid"></div><span>'+name+'</span>';el('row').append(btn);
 btn.onclick=()=>{
 if(opened)return;opened=btn;btn.classList.add('open');
-const ready=!!originals[n]?.naturalWidth;
+const ready=!!src;
 if(n===2)document.querySelectorAll('[data-avatar]').forEach(img=>img.src=ready?src:previews[n]);
 if(src)el('art').src=ready?src:previews[n];else el('art').removeAttribute('src');
 el('art').alt=['Dad and Alicia in Santa hats under Christmas lights','Brennen’s Pokémon Trainer card','TazzplaysGamez profile artwork',''][n];
@@ -179,8 +180,8 @@ setTimeout(()=>gift.showModal(),reduce?180:1510)
 }});
 gift.onclose=()=>{opened.classList.remove('open');opened=null;pic.removeAttribute('style')};
 el('close').onclick=()=>gift.close();
-pic.onclick=el('expand').onclick=()=>{if(!gift.classList.contains('card'))gift.classList.toggle('full')};
-function shine(e){if(!gift.classList.contains('card'))return;
+el('expand').onclick=()=>gift.classList.toggle('full');pic.onclick=()=>{if(!gift.classList.contains('card')||gift.classList.contains('full'))gift.classList.toggle('full')};
+function shine(e){if(!gift.classList.contains('card')||gift.classList.contains('full'))return;
 let b=pic.getBoundingClientRect(),limit=x=>Math.max(0,Math.min(1,x)),x=limit((e.clientX-b.left)/b.width),y=limit((e.clientY-b.top)/b.height);
 pic.style.cssText='--x:'+100*x+'%;--y:'+100*y+'%;--rx:'+(reduce?0:28*(.5-y))+'deg;--ry:'+(reduce?0:32*(x-.5))+'deg'}
 pic.onpointerdown=e=>{if(gift.classList.contains('card')){pic.setPointerCapture(e.pointerId);shine(e)}};pic.onpointermove=shine;
