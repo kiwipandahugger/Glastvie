@@ -101,6 +101,19 @@ dialog.full{padding:0;background:#110e27}
 @keyframes glow{from{opacity:0;transform:scale(.2)}to{opacity:.86;transform:scale(1)}}
 .spark{position:absolute;left:50%;top:48%;font:normal clamp(21px,3.2vw,38px)/1 Georgia,serif;color:#ffdb58;text-shadow:0 0 3px #a95216,0 0 9px #fffbd3;-webkit-text-stroke:1px #fff3a0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.open .lid{transform:translate(18%,-44%) rotate(15deg)}}
+
+.soon #controls,.soon #picture,#profileHead,#post,.profile #note{display:none}
+.profile:not(.full) #view{width:min(94vw,530px);flex-direction:column;gap:7px;background:linear-gradient(150deg,#b5e5ff,#c4b9fa);border:3px solid #8bcaff;border-radius:24px;box-shadow:0 0 0 2px #5760a2;color:#30285f;padding:14px;overflow:auto;justify-content:flex-start;flex:0 1 auto}
+.profile:not(.full) #profileHead,.profile:not(.full) #post{display:flex;align-items:center;gap:12px;text-align:left;width:100%;flex:none}
+#profileHead img,#post img{width:70px;height:70px;border-radius:50%;background:#a598e4;border:3px solid #8758c2}
+#profileHead strong{font-size:clamp(17px,5vw,24px)}
+#bio{font-size:16px;line-height:1.22;white-space:pre-line}
+#post{border-top:1px solid #7965b6;padding-top:5px;font-size:15px}
+#post img{width:32px;height:32px;border-width:1px}
+#like{margin-left:auto;font:32px/40px sans-serif;color:#602891;width:42px}
+#like[aria-pressed=true]{color:#ca205f}
+.profile:not(.full) #picture img{width:auto;max-width:min(83vw,474px);max-height:max(240px,calc(100dvh - 342px));box-shadow:none;object-fit:contain}
+#save .frost{font-size:0}
 </style></head>
 <body><div id="snow" aria-hidden="true"></div>
 <main>
@@ -113,16 +126,16 @@ dialog.full{padding:0;background:#110e27}
 </main>
 <dialog aria-label="Christmas artwork" id="gift">
 <button id="close" aria-label="Close gift">×</button>
-<div id="view"><button id="picture" aria-label="View full artwork"><img draggable="false" id="art"></button><aside id="note" class="frame"><strong id="recipient"></strong><span id="words"></span></aside></div>
+<div id="view"><header id="profileHead"><img data-avatar="" alt=""><div><strong>TazzplaysGamez</strong><p id="bio"></p></div></header><div id="post"><img data-avatar="" alt="">TazzplaysGamez<button aria-label="Like post" aria-pressed="false" id="like">♡</button></div><button id="picture" aria-label="View full artwork"><img draggable="false" id="art"></button><aside id="note" class="frame"><strong id="recipient"></strong><span id="words"></span></aside></div>
 <p id="hint">Drag to see the shimmer ✦</p>
-<div id="controls"><button id="expand">Full view</button><a id="save" class="cta" download>Download sample ↓</a></div>
+<div id="controls"><button id="expand">Full view</button><a id="save" class="cta" download>Download</a></div>
 </dialog>
 <script>
 const gifts=[
-['Dad and Alicia','night.webp','Merry Christmas! I made this for the two of you with love.'],
-['Brennen','fox.webp',''],
-['Trey','night.webp','Merry Christmas, Trey! I hope this makes you smile.'],
-['Mom','night.webp','Merry Christmas, Mom! Sending you a big hug with this little gift.']
+['Dad and Alicia','Alicia and Dad gift.webp','Merry Christmas! I made this for the two of you with love.'],
+['Brennen','Brennen Pokemon trainer card.webp',''],
+['Trey','Trey profile Picture gift.webp','Merry Christmas, Trey! I hope this makes you smile.'],
+['Mom','','Coming soon ♥']
 ];
 function frost(node){
 let layer=document.createElement('div');layer.className='frost';layer.setAttribute('aria-hidden','true');
@@ -135,6 +148,8 @@ let flake=document.createElement('i'),d=1+Math.random()*4;
 flake.style.cssText='width:'+d+'px;height:'+d+'px;left:'+Math.random()*100+'%;opacity:'+(d/6)+';animation-delay:-'+Math.random()*24+'s;animation-duration:'+(6+25/d)+'s';
 el('snow').append(flake)}
 el('start').onclick=()=>{el('hello').hidden=true;el('tree').hidden=false;};
+const previews=['night.webp','fox.webp','night.webp'];
+const originals=gifts.slice(0,3).map(([,url])=>{let img=new Image();img.src=url;return img});
 let opened=null;
 gifts.forEach(([name,src,message],n)=>{
 let btn=document.createElement('button');btn.className='box';btn.style.animationDelay=n*.085+'s';
@@ -145,10 +160,13 @@ const art='<img src="box'+n+'.webp" alt="" class="';
 btn.innerHTML='<div class="wrap" aria-hidden="true"><div class="inside"></div>'+art+'base"><div class="halo"></div>'+art+'lid"></div><span>'+name+'</span>';el('row').append(btn);
 btn.onclick=()=>{
 if(opened)return;opened=btn;btn.classList.add('open');
-el('art').src=src;el('art').alt='Sample illustration for '+name;
-el('save').href=src;el('save').download=name+'-sample.webp';
+const ready=!!originals[n]?.naturalWidth;
+if(n===2)document.querySelectorAll('[data-avatar]').forEach(img=>img.src=ready?src:previews[n]);
+if(src)el('art').src=ready?src:previews[n];else el('art').removeAttribute('src');
+el('art').alt=['Dad and Alicia in Santa hats under Christmas lights','Brennen’s Pokémon Trainer card','TazzplaysGamez profile artwork',''][n];
+el('save').hidden=!ready;el('save').href=src;el('save').download=['Alicia and Dad gift.webp','Brennen Pokemon trainer card.webp','Trey profile Picture gift.webp',''][n];
 el('recipient').textContent=name;el('words').textContent=message;
-gift.className=n===1?'card':'';
+gift.className=['','card','profile','soon'][n];if(!ready&&src)el('art').alt='Temporary illustration';
 pic.setAttribute('aria-label',n===1?'Drag to see the card shine':'View full artwork');
 if(!reduce)setTimeout(()=>{
 const wrap=btn.querySelector('.wrap'),size=wrap.offsetWidth;
@@ -168,5 +186,7 @@ pic.style.cssText='--x:'+100*x+'%;--y:'+100*y+'%;--rx:'+(reduce?0:28*(.5-y))+'de
 pic.onpointerdown=e=>{if(gift.classList.contains('card')){pic.setPointerCapture(e.pointerId);shine(e)}};pic.onpointermove=shine;
 pic.onpointerup=pic.onpointerleave=pic.onpointercancel=()=>pic.removeAttribute('style');
 document.querySelectorAll('.frame,.box span,.cta,#expand').forEach(frost);
+el('bio').textContent=gifts[2][2];
+el('like').onclick=()=>{const b=el('like'),liked=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',String(!liked));b.textContent=liked?'♡':'♥'};
 </script></body></html>
 
