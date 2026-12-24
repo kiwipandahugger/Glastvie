@@ -32,9 +32,6 @@ h2{font-size:clamp(39px,6vw,84px)}
 @keyframes appear{from{opacity:0;translate:0 24px}}
 .box img{width:100%;display:block;filter:drop-shadow(0 10px 8px #29134869);transform-origin:bottom}
 .box span{position:relative;margin-top:-14px;min-width:66%;font-size:clamp(16px,2vw,23px);font-weight:800;color:#543272;background:linear-gradient(white,#ffefdc);border:2px solid #fff;box-shadow:0 0 0 2px #eeb767,0 5px 0 #835384,0 8px 14px #24154b55;border-radius:28px;padding:5px 13px}
-.open img{animation:bounce .85s both}
-@keyframes bounce{20%{transform:scale(1.12,.8)}52%{transform:translateY(-20%) scale(.96,1.1) rotate(-6deg);filter:drop-shadow(0 0 26px gold) brightness(1.28)}78%{transform:scale(1.1,.9) rotate(4deg)}100%{transform:scale(1);filter:brightness(1.7) drop-shadow(0 0 30px gold)}}
-.spark{position:absolute;top:42%;left:46%;color:#ffef99;font-size:30px;text-shadow:0 0 12px #ff9912;pointer-events:none;z-index:4}
 @keyframes pop{from{opacity:0;transform:translateY(22px) scale(.73)}70%{transform:scale(1.04)}to{transform:none}}
 dialog{border:0;background:transparent;max-width:none;max-height:none;width:100%;height:100dvh;padding:0;color:white}
 dialog::backdrop{background:#110d36d9;backdrop-filter:blur(7px)}
@@ -74,7 +71,37 @@ dialog.full{padding:0;background:#110e27}
 .full #picture{cursor:zoom-out}
 .full #picture img{max-width:100vw;max-height:100dvh;box-shadow:none;border-radius:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
-@media(max-aspect-ratio: 4/5){body{background-position:87% center;background-attachment:scroll}}@media(max-height:520px){#view{flex-direction:row}#note{width:32vw;max-height:60vh}#picture img{max-width:55vw;max-height:63dvh}.card #picture img{max-height:55dvh}dialog[open]{padding:15px 10px;gap:7px}.full #picture img{max-width:100vw;max-height:98dvh}}</style></head>
+@media(max-aspect-ratio: 4/5){body{background-position:87% center;background-attachment:scroll}}@media(max-height:520px){#view{flex-direction:row}#note{width:32vw;max-height:60vh}#picture img{max-width:55vw;max-height:63dvh}.card #picture img{max-height:55dvh}dialog[open]{padding:15px 10px;gap:7px}.full #picture img{max-width:100vw;max-height:98dvh}}
+.frame,.box span,.cta,#close,#expand{
+ position:relative;isolation:isolate;color:#193969;text-shadow:none;
+ background:linear-gradient(155deg,#b7e7ff,#8fcaff 85%);border:3px solid #6ba9ed;
+ box-shadow:inset 0 0 0 2px #cff1ff,0 4px 0 #395eaa,0 9px 20px #18255455;
+}
+.frame{outline:2px solid #518aca;outline-offset:-10px;box-shadow:0 0 0 3px #bdeaff,0 8px 0 3px #3969ab,0 20px 50px #20144675}
+#hello h1,#note strong{color:#233d78}
+#hello strong{color:#9d316c;text-shadow:0 3px #d1edff}
+.kicker,.kicker b{color:#31598d}
+#expand{border-radius:50px;padding:6px 17px;text-decoration:none}
+#close{position:absolute;background:#9dd6ff}
+.box span{min-width:78%;padding-inline:17px}
+.frost{position:absolute;inset:3px;overflow:hidden;border-radius:inherit;z-index:-1;pointer-events:none}
+.frost i{position:absolute;line-height:1;font-family:serif;font-weight:400;font-style:normal;color:#2861aa;opacity:.34;transform:translate(-50%,-50%)}
+@media(max-width:500px){.box span{padding-inline:11px;font-size:clamp(13px,4vw,16px)}#controls{gap:9px}#controls .cta,#expand{padding:7px 12px;font-size:15px}}
+.box.open{z-index:6}
+.wrap{position:relative;display:block;width:100%;aspect-ratio:1;filter:drop-shadow(0 9px 7px #2a104b66);transform-origin:bottom}
+.wrap img{position:absolute;inset:0;filter:none}
+.wrap .lid,.inside{display:none}
+.open .wrap{animation:hop .84s both}
+.open .base{clip-path:polygon(var(--edge),100% 100%,0 100%)}
+.open .lid{display:block;clip-path:polygon(0 0,100% 0,100% var(--right),var(--tip),0 var(--left));animation:lift 1s .29s both;transform-origin:50% 50%}
+.open .inside{display:block;position:absolute;inset:0;background:radial-gradient(ellipse 42% 23% at 50% 49%,#fffde6 12%,#ffcb58 55%,#b45a27);clip-path:polygon(var(--mouth));filter:brightness(1.1)}
+.open .halo{position:absolute;inset:0;background:radial-gradient(ellipse closest-side,#fff8c3e6,transparent);animation:glow 1s .34s both}
+@keyframes hop{20%{transform:scale(1.08,.86)}45%{transform:translateY(-10%) scale(.97,1.06)}70%{transform:scale(1.04,.96)}100%{transform:none}}
+@keyframes lift{0%{transform:none}48%{transform:translate(12%,-52%) rotate(12deg)}75%{transform:translate(18%,-41%) rotate(17deg)}100%{transform:translate(18%,-44%) rotate(15deg)}}
+@keyframes glow{from{opacity:0;transform:scale(.2)}to{opacity:.86;transform:scale(1)}}
+.spark{position:absolute;left:50%;top:48%;font:normal clamp(21px,3.2vw,38px)/1 Georgia,serif;color:#ffdb58;text-shadow:0 0 3px #a95216,0 0 9px #fffbd3;-webkit-text-stroke:1px #fff3a0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.open .lid{transform:translate(18%,-44%) rotate(15deg)}}
+</style></head>
 <body><div id="snow" aria-hidden="true"></div>
 <main>
 <section class="frame" id="hello">
@@ -97,6 +124,11 @@ const gifts=[
 ['Trey','night.webp','Merry Christmas, Trey! I hope this makes you smile.'],
 ['Mom','night.webp','Merry Christmas, Mom! Sending you a big hug with this little gift.']
 ];
+function frost(node){
+let layer=document.createElement('div');layer.className='frost';layer.setAttribute('aria-hidden','true');
+let points=node.id==='hello'?[[4,19,41],[21,9,22],[49,13,27],[91,11,38],[97,40,30],[5,53,33],[16,70,21],[85,68,24],[8,86,45],[95,87,43],[32,95,16],[62,95,24],[74,53,17],[27,44,18]]:node.id==='note'?[[7,17,28],[93,22,32],[10,85,28],[89,87,25],[51,75,18]]:[[4,24,18],[96,76,19]];
+for(let [x,y,d] of points){let fl=document.createElement('i');fl.textContent='❄︎';fl.style.cssText='left:'+x+'%;top:'+y+'%;font-size:'+d+'px';layer.append(fl)}
+node.prepend(layer)}
 const el=id=>document.getElementById(id),gift=el('gift'),pic=el('picture'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!reduce)for(let i=0;i<95;i++){
 let flake=document.createElement('i'),d=1+Math.random()*4;
@@ -106,7 +138,11 @@ el('start').onclick=()=>{el('hello').hidden=true;el('tree').hidden=false;};
 let opened=null;
 gifts.forEach(([name,src,message],n)=>{
 let btn=document.createElement('button');btn.className='box';btn.style.animationDelay=n*.085+'s';
-btn.innerHTML='<img src="box'+n+'.webp" alt=""><span>'+name+'</span>';el('row').append(btn);
+const [l,t,y,r,x1,x2]=[[43,59,64,30,12,89],[39,53,66,24,10,87],[40,56,66,25,12,89],[41,52,67,25,11,89]][n];
+let edge='0 '+l+'%,'+t+'% '+y+'%,100% '+r+'%';
+btn.style.cssText+=';--edge:'+edge+';--tip:'+t+'% '+y+'%;--left:'+l+'%;--right:'+r+'%;--mouth:'+x1+'% '+(l+(y-l)*x1/t)+'%,49% 25%,'+x2+'% '+(r+(y-r)*(100-x2)/(100-t))+'%,'+t+'% '+(y+1)+'%';
+const art='<img src="box'+n+'.webp" alt="" class="';
+btn.innerHTML='<div class="wrap" aria-hidden="true"><div class="inside"></div>'+art+'base"><div class="halo"></div>'+art+'lid"></div><span>'+name+'</span>';el('row').append(btn);
 btn.onclick=()=>{
 if(opened)return;opened=btn;btn.classList.add('open');
 el('art').src=src;el('art').alt='Sample illustration for '+name;
@@ -114,12 +150,14 @@ el('save').href=src;el('save').download=name+'-sample.webp';
 el('recipient').textContent=name;el('words').textContent=message;
 gift.className=n===1?'card':'';
 pic.setAttribute('aria-label',n===1?'Drag to see the card shine':'View full artwork');
-if(!reduce)setTimeout(()=>{for(let i=0;i<22;i++){
-let s=document.createElement('i');s.className='spark';s.setAttribute('aria-hidden','true');s.textContent=i%2?'✦':'★';btn.append(s);
-let a=i*2.4,r=60+Math.random()*90;
-s.animate([{transform:'scale(0)'},{opacity:1,offset:.52},{transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r-65)+'px) scale(1.25) rotate(150deg)',opacity:0}],740).onfinish=()=>s.remove()
-}},210);
-setTimeout(()=>gift.showModal(),reduce?0:930)
+if(!reduce)setTimeout(()=>{
+const wrap=btn.querySelector('.wrap'),size=wrap.offsetWidth;
+[[-.34,-.26],[0,-.43],[.32,-.23]].forEach(([x,y],i)=>{
+let star=document.createElement('i');star.className='spark';star.textContent='★';wrap.append(star);
+const point=(p,k)=>'translate(-50%,-50%) translate('+size*x*p+'px,'+size*y*p+'px) scale('+k+') rotate('+((i-1)*14*p)+'deg)';
+star.animate([{transform:point(0,0),opacity:0},{transform:point(.76,1.12),opacity:1,offset:.44},{transform:point(1,1),opacity:1,offset:.78},{transform:point(1.07,.75),opacity:0}],{duration:880,delay:65*i,fill:'both'}).onfinish=()=>star.remove();
+})},470);
+setTimeout(()=>gift.showModal(),reduce?180:1510)
 }});
 gift.onclose=()=>{opened.classList.remove('open');opened=null;pic.removeAttribute('style')};
 el('close').onclick=()=>gift.close();
@@ -129,5 +167,6 @@ let b=pic.getBoundingClientRect(),limit=x=>Math.max(0,Math.min(1,x)),x=limit((e.
 pic.style.cssText='--x:'+100*x+'%;--y:'+100*y+'%;--rx:'+(reduce?0:28*(.5-y))+'deg;--ry:'+(reduce?0:32*(x-.5))+'deg'}
 pic.onpointerdown=e=>{if(gift.classList.contains('card')){pic.setPointerCapture(e.pointerId);shine(e)}};pic.onpointermove=shine;
 pic.onpointerup=pic.onpointerleave=pic.onpointercancel=()=>pic.removeAttribute('style');
+document.querySelectorAll('.frame,.box span,.cta,#expand').forEach(frost);
 </script></body></html>
 
